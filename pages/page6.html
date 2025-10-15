@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java:</p>
+  <pre><code> 
+import java.net.*; 
+import java.io.*; 
+public class Server { 
+    public static void main(String[] args) throws Exception { 
+        DatagramSocket socket = new DatagramSocket(8888); 
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in)); 
+        byte[] buffer = new byte[1024]; 
+        System.out.println("UDP Chat Server started..."); 
+        while (true) { 
+            DatagramPacket receivePacket = new DatagramPacket(buffer, buffer.length); 
+            socket.receive(receivePacket); 
+            String clientMessage = new String(receivePacket.getData(), 0, receivePacket.getLength()); 
+            System.out.println("Client: " + clientMessage); 
+            if (clientMessage.equalsIgnoreCase("bye")) break; 
+            System.out.print("Server: "); 
+            String reply = reader.readLine(); 
+            byte[] replyBytes = reply.getBytes(); 
+            InetAddress clientAddress = receivePacket.getAddress(); 
+            int clientPort = receivePacket.getPort(); 
+            DatagramPacket sendPacket = new DatagramPacket(replyBytes, replyBytes.length, 
+clientAddress, clientPort); 
+            socket.send(sendPacket); 
+        } 
+        socket.close(); } 
+} 
+Client.java: 
+import java.net.*; 
+import java.io.*; 
+public class UDPChatClient { 
+    public static void main(String[] args) throws Exception { 
+        DatagramSocket socket = new DatagramSocket(); 
+        InetAddress serverAddress = InetAddress.getByName("localhost"); 
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in)); 
+        byte[] buffer = new byte[1024];                                                                                                                           pg.no: 
+        System.out.println("UDP Chat Client started..."); 
+        while (true) { 
+            System.out.print("Client: "); 
+            String message = reader.readLine(); 
+            byte[] messageBytes = message.getBytes(); 
+            DatagramPacket sendPacket = new DatagramPacket(messageBytes, messageBytes.length, 
+serverAddress, 8888); 
+            socket.send(sendPacket); 
+            if (message.equalsIgnoreCase("bye")) break; 
+            DatagramPacket receivePacket = new DatagramPacket(buffer, buffer.length); 
+            socket.receive(receivePacket); 
+            String serverMessage = new String(receivePacket.getData(), 0, receivePacket.getLength()); 
+            System.out.println("Server: " + serverMessage); 
+        } 
+        socket.close();    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>import java.net.*; </p>
+  <pre><code>
+import java.io.*; 
+public class Server { 
+    public static void main(String[] args) throws IOException { 
+        DatagramSocket serverSocket = new DatagramSocket(9999); 
+        byte[] receiveData = new byte[1024]; 
+        byte[] sendData; 
+        System.out.println("DNS UDP Server is running..."); 
+        while (true) { 
+            DatagramPacket receivePacket = new DatagramPacket(receiveData, receiveData.length); 
+            serverSocket.receive(receivePacket); 
+            String query = new String(receivePacket.getData(), 0, receivePacket.getLength()).trim(); 
+            System.out.println("Received query: " + query); 
+            String result; 
+            try { 
+                // Check if input is IP or domain 
+                if (Character.isDigit(query.charAt(0))) { 
+                    InetAddress addr = InetAddress.getByName(query); 
+                    result = "Host name: " + addr.getHostName(); 
+                } else { 
+                    InetAddress addr = InetAddress.getByName(query); 
+                    result = "IP Address: " + addr.getHostAddress(); 
+                } 
+            } catch (UnknownHostException e) { 
+                result = "Invalid domain/IP"; 
+            } 
+            sendData = result.getBytes(); 
+            InetAddress clientIP = receivePacket.getAddress(); 
+            int clientPort = receivePacket.getPort(); 
+            DatagramPacket sendPacket = new DatagramPacket(sendData, sendData.length, clientIP, clientPort); 
+            serverSocket.send(sendPacket); 
+        } 
+    } 
+}                                                                                                                          
+Client.java: 
+import java.net.*; 
+import java.io.*; 
+public class DNSUDPClient { 
+    public static void main(String[] args) throws IOException { 
+        DatagramSocket clientSocket = new DatagramSocket(); 
+        InetAddress serverAddress = InetAddress.getByName("localhost"); 
+        BufferedReader inputReader = new BufferedReader(new InputStreamReader(System.in)); 
+        byte[] sendData; 
+        byte[] receiveData = new byte[1024]; 
+        while (true) { 
+            System.out.print("Enter domain or IP to resolve (or 'exit'): "); 
+            String query = inputReader.readLine(); 
+            if (query.equalsIgnoreCase("exit")) break; 
+            sendData = query.getBytes(); 
+            DatagramPacket sendPacket = new DatagramPacket(sendData, sendData.length, serverAddress, 
+9999); 
+            clientSocket.send(sendPacket); 
+            DatagramPacket receivePacket = new DatagramPacket(receiveData, receiveData.length); 
+            clientSocket.receive(receivePacket); 
+            String response = new String(receivePacket.getData(), 0, receivePacket.getLength()); 
+            System.out.println("Server response: " + response); 
+        } 
+        clientSocket.close(); 
+    } 
+} 
+</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

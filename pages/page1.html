@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    h2 {
+      color: #444;
+      margin-top: 30px;
+    }
+    pre {
+      background-color: #272822;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      background-color: #007bff;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>This is Page 1</h1>
+
+  <h2>Server.java</h2>
+  <pre><code>
+import java.net.*;
+import java.io.*;
+
+public class Server {
+  public static void main(String[] args) throws IOException {
+    ServerSocket ss = new ServerSocket(8000);
+    System.out.println("Server Started");
+
+    Socket s = ss.accept();
+    DataInputStream dis = new DataInputStream(s.getInputStream());
+    String str = dis.readUTF();
+
+    System.out.println("message=" + str);
+
+    s.close();
+    ss.close();
+  }
+}
+  </code></pre>
+
+  <h2>Client.java</h2>
+  <pre><code>
+import java.net.*;
+import java.io.*;
+
+public class Client {
+  public static void main(String[] args) throws IOException {
+    Socket s = new Socket("localhost", 8000);
+    DataOutputStream dos = new DataOutputStream(s.getOutputStream());
+
+    dos.writeUTF("Hello Server");
+    dos.flush();
+
+    dos.close();
+    s.close();
+  }
+}
+  </code></pre>
+
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

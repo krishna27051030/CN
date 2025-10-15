@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java:</p>
+  <pre><code>
+import java.io.*; 
+import java.net.*; 
+public class Server { 
+    public static void main(String[] args) { 
+        try { 
+            ServerSocket ss = new ServerSocket(1234); 
+            System.out.println("Server started. Waiting for client..."); 
+            Socket s = ss.accept(); 
+            System.out.println("Client connected!"); 
+            BufferedReader ifs = new BufferedReader(new InputStreamReader(socket.getInputStream())); 
+            PrintWriter otc = new PrintWriter(socket.getOutputStream(), true); 
+            BufferedReader ifs = new BufferedReader(new InputStreamReader(System.in)); 
+            String clientMessage, serverMessage; 
+            while (true) { 
+                clientMessage = ifc.readLine(); 
+                if (clientMessage.equalsIgnoreCase("bye")) { 
+                    System.out.println("Client disconnected."); 
+                    break; 
+                } 
+                System.out.println("Client: " + clientMessage); 
+ 
+                System.out.print("Server: "); 
+                serverMessage = ifs.readLine(); 
+                otc.println(serverMessage); 
+            } 
+            s.close(); 
+            ss.close(); 
+        } catch (IOException e) { 
+            e.printStackTrace(); 
+        } 
+    } 
+} 
+Client.java: 
+import java.io.*; 
+import java.net.*; 
+public class Client { 
+    public static void main(String[] args) { 
+        try { 
+            Socket s = new Socket("localhost", 1234); 
+            BufferedReader ifs = new BufferedReader(new InputStreamReader(socket.getInputStream())); 
+            PrintWriter ots = new PrintWriter(socket.getOutputStream(), true); 
+            BufferedReader inputFromUser = new BufferedReader(new InputStreamReader(System.in)); 
+            String serverMessage, clientMessage; 
+            while (true) { 
+                System.out.print("Client: "); 
+                clientMessage = inputFromUser.readLine(); 
+                outputToServer.println(clientMessage); 
+                if (clientMessage.equalsIgnoreCase("bye")) { 
+                    System.out.println("Disconnected from server."); 
+                    break;}                                                                                                                              
+                serverMessage = ifs.readLine(); 
+                System.out.println("Server: " + serverMessage); 
+            } 
+            s.close(); 
+        } catch (IOException e) { 
+            e.printStackTrace(); 
+        } 
+    } 
+}
+</code></pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

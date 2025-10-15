@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>import java.util.Scanner;</p>
+  <pre><code>
+public class IPClassChecker {    
+    public static void main(String[] args) { 
+        Scanner scanner = new Scanner(System.in); 
+        System.out.print("Enter an IP address (e.g. 192.168.1.1): "); 
+        String ip = scanner.nextLine();  
+        // Split IP address into octets 
+        String[] octets = ip.split("\\."); 
+               if (octets.length != 4) { 
+            System.out.println("Invalid IP address format."); 
+            return; 
+        } 
+        try { 
+            int firstOctet = Integer.parseInt(octets[0]); 
+             
+            String ipClass; 
+            String subnetMask; 
+ 
+            if (firstOctet >= 1 && firstOctet <= 126) { 
+                ipClass = "Class A"; 
+                subnetMask = "255.0.0.0"; 
+            } else if (firstOctet >= 128 && firstOctet <= 191) { 
+                ipClass = "Class B"; 
+                subnetMask = "255.255.0.0"; 
+            } else if (firstOctet >= 192 && firstOctet <= 223) { 
+                ipClass = "Class C"; 
+                subnetMask = "255.255.255.0"; 
+            } else if (firstOctet >= 224 && firstOctet <= 239) { 
+                ipClass = "Class D (Multicast)"; 
+                subnetMask = "Not applicable"; 
+            } else if (firstOctet >= 240 && firstOctet <= 254) { 
+                ipClass = "Class E (Experimental)"; 
+                subnetMask = "Not applicable"; 
+            } else { 
+                ipClass = "Invalid or Reserved IP"; 
+                subnetMask = "N/A"; 
+            } 
+ 
+            System.out.println("IP Address: " + ip); 
+            System.out.println("Class: " + ipClass); 
+            System.out.println("Default Subnet Mask: " + subnetMask); 
+ 
+        } catch (NumberFormatException e) { 
+            System.out.println("Invalid IP address. Please enter numbers only in each octet."); 
+        } 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

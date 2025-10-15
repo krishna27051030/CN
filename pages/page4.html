@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java:</p>
+  <pre><code>
+import java.io.*; 
+import java.net.*; 
+public class Server { 
+    public static void main(String[] args) throws IOException { 
+        ServerSocket serverSocket = new ServerSocket(6000); 
+        System.out.println("Echo Server started..."); 
+        Socket clientSocket = serverSocket.accept(); 
+        BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream())); 
+        PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true); 
+        String clientMsg; 
+        while ((clientMsg = in.readLine()) != null) { 
+            if (clientMsg.equalsIgnoreCase("bye")) break; 
+            System.out.println("Received: " + clientMsg); 
+            out.println("Echo: " + clientMsg); 
+        } 
+        clientSocket.close(); 
+        serverSocket.close(); 
+    } 
+} 
+Client.java: 
+import java.io.*; 
+import java.net.*; 
+public class Client { 
+    public static void main(String[] args) throws IOException { 
+        Socket socket = new Socket("localhost", 6000); 
+        BufferedReader userInput = new BufferedReader(new InputStreamReader(System.in)); 
+        BufferedReader in = new BufferedReader(new InputStreamReader(socket.getInputStream())); 
+        PrintWriter out = new PrintWriter(socket.getOutputStream(), true); 
+        String input; 
+        while (true) { 
+            System.out.print("You: "); 
+            input = userInput.readLine(); 
+            out.println(input); 
+            if (input.equalsIgnoreCase("bye")) break;                                                                                                                         
+            String reply = in.readLine(); 
+            System.out.println("Server: " + reply); 
+        } 
+        socket.close(); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

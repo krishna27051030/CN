@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>import java.util.*;</p>
+  <pre><code>
+public class Checksum {     
+    // Function to add two binary strings using 1’s complement arithmetic 
+    static String addBinary(String a, String b) { 
+        int length = a.length(); 
+        int carry = 0; 
+        StringBuilder result = new StringBuilder(); 
+        for (int i = length - 1; i >= 0; i--) { 
+            int bit1 = a.charAt(i) - '0'; 
+            int bit2 = b.charAt(i) - '0'; 
+            int sum = bit1 + bit2 + carry; 
+            result.insert(0, sum % 2); 
+            carry = sum / 2; 
+        } 
+ 
+        // Wrap-around carry 
+        if (carry == 1) { 
+            result = new StringBuilder(addBinary(result.toString(), "00000000".substring(0, length - 1) + "1")); 
+        } 
+        return result.toString(); 
+    } 
+    // Function to find 1’s complement 
+    static String onesComplement(String s) { 
+        StringBuilder complement = new StringBuilder(); 
+        for (int i = 0; i < s.length(); i++) { 
+            complement.append(s.charAt(i) == '0' ? '1' : '0'); 
+        } 
+        return complement.toString(); 
+    } 
+ 
+    public static void main(String[] args) { 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.print("Enter the number of data words: ");                                                                                                                  
+        int n = sc.nextInt(); 
+        System.out.print("Enter the number of bits in each data word: "); 
+        int bits = sc.nextInt(); 
+ 
+        String[] data = new String[n]; 
+        System.out.println("Enter the data words (in binary):"); 
+        for (int i = 0; i < n; i++) { 
+            data[i] = sc.next(); 
+        } 
+        // Calculate checksum at sender side 
+        String sum = data[0]; 
+        for (int i = 1; i < n; i++) { 
+            sum = addBinary(sum, data[i]); 
+        } 
+        String checksum = onesComplement(sum); 
+        System.out.println("\nChecksum generated at sender: " + checksum); 
+        // Receiver verification 
+        System.out.println("\n--- Receiver Side ---"); 
+        System.out.println("Enter the received data words (including checksum):"); 
+        String[] recv = new String[n + 1]; 
+        for (int i = 0; i < n + 1; i++) { 
+            recv[i] = sc.next(); 
+        } 
+        String recvSum = recv[0]; 
+        for (int i = 1; i < n + 1; i++) { 
+            recvSum = addBinary(recvSum, recv[i]); 
+        } 
+ 
+        String result = onesComplement(recvSum); 
+        if (result.contains("1")) 
+            System.out.println("Error detected in received data!"); 
+        else 
+            System.out.println("No error detected. Data received correctly."); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

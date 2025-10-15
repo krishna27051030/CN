@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java:</p>
+  <pre><code>
+import java.net.*; 
+import java.io.*; 
+public class Server { 
+    public static void main(String[] msg) throws Exception { 
+        ServerSocket ss = new ServerSocket(5678); 
+        System.out.println("Server listening to port 5678"); 
+        Socket cs = ss.accept(); 
+        System.out.println("Connected to client"); 
+        BufferedReader reader = new BufferedReader(new InputStreamReader(cs.getInputStream())); 
+        PrintWriter writer = new PrintWriter(cs.getOutputStream(), true); 
+        int WINDOW_SIZE = 3;  
+        int expectedPacketId = 1; // Start expecting Packet 1 
+        String msgReceived; 
+        while ((msgReceived = reader.readLine()) != null) { 
+            String[] parts = msgReceived.split(" "); 
+            int packetId = Integer.parseInt(parts[1]);  
+            System.out.println("Received: " + msgReceived); 
+            if (packetId == expectedPacketId) { 
+                writer.println("Ack " + packetId); 
+                System.out.println("Sending: Ack " + packetId); // Added from output image 
+                expectedPacketId++; 
+            } else {            
+                writer.println("Ack " + (expectedPacketId - 1));  
+                System.out.println("Sending: Ack " + (expectedPacketId - 1)); // Added from output image 
+            } 
+            Thread.sleep(1000); 
+        }        
+        cs.close(); 
+        ss.close(); 
+    } 
+} 
+ 
+ 
+                                                                                                                           
+Client.java: 
+import java.net.*; 
+import java.io.*; 
+public class Client { 
+    public static void main(String[] args) throws Exception { 
+        Socket cs = new Socket("localhost", 5678); // Connect to server 
+        PrintWriter writer = new PrintWriter(cs.getOutputStream(), true);       
+        BufferedReader reader = new BufferedReader(new InputStreamReader(cs.getInputStream())); 
+        String[] packets = {"Packet 1", "Packet 2", "Packet 3", "Packet 4", "Packet 5"}; 
+        int window_size = 3; 
+        int sentPackets = 0; // Number of packets sent so far (index in 'packets' array) 
+        int ackPackets = 0;  // Sequence number of the last acknowledged packet (1-based) 
+        while (sentPackets < packets.length) {             
+            if (sentPackets - ackPackets < window_size) {               
+                writer.println(packets[sentPackets]); 
+                System.out.println("Sent: " + packets[sentPackets]); 
+                sentPackets++; // Move the 'sent' pointer forward 
+            } else {                 
+                String res = reader.readLine(); 
+                System.out.println("Received ACK: " + res);                 
+                ackPackets = Integer.parseInt(res.split(" ")[1]);                  
+                System.out.println("ACK sequence number: " + ackPackets);               
+            } 
+        }         
+      while (ackPackets < packets.length) { 
+            String res = reader.readLine(); 
+            System.out.println("Received ack: " + res); 
+            ackPackets = Integer.parseInt(res.split(" ")[1]); 
+            System.out.println("ACK sequence number: " + ackPackets); 
+        } 
+        cs.close(); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

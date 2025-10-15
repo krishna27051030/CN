@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java</p>
+  <pre><code>
+import java.io.*; 
+import java.net.*; 
+public class Server { 
+    public static void main(String[] args) throws IOException { 
+        ServerSocket ss = new ServerSocket(5000); 
+        System.out.println("Server started"); 
+        Socket s = ss.accept(); 
+        System.out.println("Client connected"); 
+        // Open the file to be sent 
+        FileInputStream fis = new FileInputStream("file.txt"); 
+        // Get the output stream of the socket (to send the file to the client) 
+        OutputStream out = s.getOutputStream(); 
+        byte[] buffer = new byte[1024]; 
+        int count; 
+        // Read from file and write to socket output stream 
+        while ((count = fis.read(buffer)) > 0) { 
+            out.write(buffer, 0, count); 
+        } 
+        fis.close(); 
+        s.close(); 
+        ss.close();         
+        System.out.println("File sent"); 
+    } 
+}  
+Client.java 
+import java.io.*; 
+import java.net.*; 
+public class Client { 
+    public static void main(String[] args) throws IOException { 
+        Socket s = new Socket("localhost", 5000);  
+        System.out.println("connected to server"); 
+        InputStream in = s.getInputStream();     
+        FileOutputStream fos = new FileOutputStream("received_file.txt"); 
+        byte[] buffer = new byte[1024];                                                                                                                          
+        int count;         
+        while ((count = in.read(buffer)) > 0) { 
+            fos.write(buffer, 0, count); 
+        } 
+        fos.close(); 
+        in.close(); 
+        s.close();         
+        System.out.println("File received"); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

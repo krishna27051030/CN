@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>import java.util.HashMap;</p>
+  <pre><code>
+import java.util.Map; 
+public class DistanceVector { 
+    static class Router { 
+        String name; 
+        Map<String, Integer> costs = new HashMap<>(); // cost to all destinations 
+        Map<String, Integer> neighbors = new HashMap<>(); // direct neighbors and cost 
+        Router(String name) { 
+            this.name = name; } 
+        void addNeighbor(String neighbor, int cost) { 
+            neighbors.put(neighbor, cost); 
+            costs.put(neighbor, cost); } 
+        void initializeCost(String node) { 
+            costs.putIfAbsent(node, Integer.MAX_VALUE);   } 
+       void updateCosts(Map<String, Map<String, Integer>> neighborsVectors) { 
+            for (String dest : costs.keySet()) { 
+                int minCost = costs.get(dest); 
+                for (String neighbor : neighbors.keySet()) { 
+                    int costToNeighbor = neighbors.get(neighbor); 
+                    Map<String, Integer> neighborTable = neighborsVectors.get(neighbor); 
+                    if (neighborTable != null && neighborTable.get(dest) != null) { 
+                        int costViaNeighbor = costToNeighbor + neighborTable.get(dest); 
+                        if (costViaNeighbor < minCost) { 
+                            minCost = costViaNeighbor;  } 
+                    } 
+                } 
+                costs.put(dest, minCost);} 
+        } 
+        void printTable() { 
+            System.out.println("Router " + name + " routing table:"); 
+            for (Map.Entry<String, Integer> entry : costs.entrySet()) { 
+                String costStr = (entry.getValue() == Integer.MAX_VALUE) ? "∞" : 
+entry.getValue().toString(); 
+                System.out.println("To " + entry.getKey() + " : " + costStr); 
+            } 
+            System.out.println(); 
+        } 
+    } 
+    public static void main(String[] args) { 
+        Router A = new Router("A"); 
+        Router B = new Router("B"); 
+        Router C = new Router("C"); 
+        A.addNeighbor("B", 1); 
+        A.addNeighbor("C", 4); 
+        B.addNeighbor("A", 1); 
+        B.addNeighbor("C", 2); 
+        C.addNeighbor("A", 4); 
+        C.addNeighbor("B", 2); 
+        // Initialize all routers' costs for all nodes                                                                                                                
+        String[] nodes = {"A", "B", "C"}; 
+        for (Router r : new Router[]{A, B, C}) { 
+            for (String node : nodes) { 
+                r.initializeCost(node); } 
+            r.costs.put(r.name, 0); // cost to itself is 0 
+        }        System.out.println("Initial routing tables:"); 
+        A.printTable(); 
+        B.printTable(); 
+        C.printTable(); 
+        Map<String, Map<String, Integer>> neighborsVectors = new HashMap<>(); 
+        neighborsVectors.put("A", new HashMap<>(A.costs)); 
+        neighborsVectors.put("B", new HashMap<>(B.costs)); 
+        neighborsVectors.put("C", new HashMap<>(C.costs)); 
+        A.updateCosts(neighborsVectors); 
+        B.updateCosts(neighborsVectors); 
+        C.updateCosts(neighborsVectors); 
+        System.out.println("Routing tables after one update:"); 
+        A.printTable(); 
+        B.printTable(); 
+        C.printTable(); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>

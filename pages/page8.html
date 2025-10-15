@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page 1</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <h1>This is Page 1</h1>
+  <p>Server.java:</p>
+  <pre><code>
+import java.net.*; 
+import java.io.*; 
+public class Server { 
+    public static void main(String[] args) throws Exception { 
+        ServerSocket ss = new ServerSocket(1234); 
+        System.out.println("Server is listening on port 1234"); 
+        Socket cs = ss.accept(); 
+        System.out.println("Connected to client");      
+        // Setup input stream (for receiving data from client) 
+        BufferedReader reader = new BufferedReader(new InputStreamReader(cs.getInputStream()) ); 
+        // Setup output stream (for sending data/ACKs to client) 
+        PrintWriter writer = new PrintWriter(cs.getOutputStream(), true); 
+        String msg; 
+        while ((msg = reader.readLine()) != null) { 
+            System.out.println("Received: " + msg); 
+            // Send acknowledgement back to client 
+            writer.println("ACK " + msg); 
+            Thread.sleep(1000); // Simulate processing time/delay 
+        } 
+        cs.close(); 
+        ss.close(); 
+    } 
+} 
+Client.java: 
+import java.net.*; 
+import java.io.*; 
+public class Client { 
+    public static void main(String[] args) throws Exception { 
+        Socket cs = new Socket("localhost", 1234); // Connect to server 
+       // Setup output stream (for sending packets to server) 
+        PrintWriter writer = new PrintWriter(cs.getOutputStream(), true);   
+        // Setup input stream (for receiving ACKs from server) 
+        BufferedReader reader = new BufferedReader(new InputStreamReader(cs.getInputStream()) ); 
+        // Data packets to send                                                                                                                            
+        String[] Packets = {"Packet 1", "Packet 2", "Packet 3"}; 
+        // Loop to send each packet 
+        for (String Packet : Packets) { 
+            writer.println(Packet); 
+            System.out.println("Sent: " + Packet); 
+            // Wait to receive acknowledgement (res) 
+            String res = reader.readLine(); 
+            System.out.println("Received ACK: " + res);          
+            Thread.sleep(1000); // Wait after receiving ACK 
+        } 
+        cs.close(); 
+    } 
+}</code><pre>
+  <a href="../index.html" class="btn">← Back to Home</a>
+</body>
+</html>
